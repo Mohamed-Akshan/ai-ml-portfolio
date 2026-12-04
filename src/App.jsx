@@ -1,30 +1,61 @@
 
 import { storyParagraphs } from './story.js'
 import { useEffect, useRef, useState } from 'react'
+
 import {
-  LuArrowRight, LuArrowUpRight, LuMail, LuLinkedin,
-  LuGithub, LuFileText, LuMenu, LuX, LuBrainCircuit,
-  LuCode, LuPenTool, LuGraduationCap, LuBriefcase,
-  LuHeadset, LuLayers, LuMessagesSquare, LuRepeat,
-  LuLayoutDashboard, LuCpu, LuDatabase, LuServer,
-  LuChartColumn, LuWorkflow, LuTerminal
+  LuArrowUpRight,
+  LuMail,
+  LuLinkedin,
+  LuGithub,
+  LuFileText,
+  LuMenu,
+  LuX,
+  LuBrainCircuit,
+  LuCode,
+  LuPenTool,
+  LuGraduationCap,
+  LuHeadset,
+  LuLayers,
+  LuMessagesSquare,
+  LuRepeat,
+  LuLayoutDashboard,
+  LuCpu,
+  LuDatabase,
+  LuServer,
+  LuChartColumn,
+  LuWorkflow
 } from 'react-icons/lu'
 
 import {
-  Reveal, Headline, ScrollWords, useScrollFrame,
-  useSmoothScroll, scrollToId, scrollTop,
-  reduced, clamp, pad
+  Reveal,
+  Headline,
+  ScrollWords,
+  useScrollFrame,
+  useSmoothScroll,
+  scrollToId,
+  scrollTop,
+  reduced,
+  clamp,
+  pad
 } from './hooks.jsx'
 
-import { Chip, ToolIcon } from './Icons.jsx'
+import { Chip } from './Icons.jsx'
 import Thumb from './Visuals.jsx'
 import ContactForm from './ContactForm.jsx'
 import Project from './Project.jsx'
 
 import {
-  me, media, facts, focus, process, skills,
-  eduPath, experience, projects
+  me,
+  media,
+  facts,
+  focus,
+  process,
+  skills,
+  eduPath,
+  experience,
+  projects
 } from './data.js'
+
 
 const real = v => v && !v.startsWith('[')
 
@@ -39,13 +70,22 @@ const nav = [
   ['Contact', 'contact']
 ]
 
+
+/* ============ Shared Components ============ */
+
 const Tag = ({ children }) => (
   <Reveal v="fade" className="tag">
     <span>//</span> {children}
   </Reveal>
 )
 
-const Pill = ({ href, onClick, children, ghost, dark }) => (
+const Pill = ({
+  href,
+  onClick,
+  children,
+  ghost,
+  dark
+}) => (
   <a
     href={href}
     onClick={onClick}
@@ -56,9 +96,13 @@ const Pill = ({ href, onClick, children, ghost, dark }) => (
     }
   >
     <span>{children}</span>
-    <i><LuArrowUpRight /></i>
+
+    <i>
+      <LuArrowUpRight />
+    </i>
   </a>
 )
+
 
 /* ============ Preloader ============ */
 
@@ -74,6 +118,7 @@ function Loader({ done }) {
 
     let t0
     let raf
+
     const d = 1250
 
     const f = t => {
@@ -120,6 +165,7 @@ function Loader({ done }) {
   )
 }
 
+
 /* ============ Hero ============ */
 
 function Silhouette() {
@@ -141,6 +187,7 @@ function Silhouette() {
             offset="0"
             stopColor="#c6c6ca"
           />
+
           <stop
             offset="1"
             stopColor="#d4d4d7"
@@ -156,6 +203,7 @@ function Silhouette() {
     </svg>
   )
 }
+
 
 function Hero({ ready }) {
   const ref = useRef(null)
@@ -192,7 +240,7 @@ function Hero({ ready }) {
           </h1>
 
           <p className="editorial-role">
-            AI/ML Engineering | AI Full-Stack Development | Data Science Undergraduate
+            Data Engineering | AI/ML Engineering | Data Science Graduate
           </p>
 
           <div className="editorial-actions">
@@ -257,6 +305,7 @@ function Hero({ ready }) {
   )
 }
 
+
 /* ============ About ============ */
 
 const factIcons = [
@@ -265,6 +314,7 @@ const factIcons = [
   LuPenTool,
   LuGraduationCap
 ]
+
 
 function About() {
   return (
@@ -276,10 +326,10 @@ function About() {
         <ScrollWords
           className="statement"
           parts={[
-            ["I'm a data science undergraduate ", 0],
-            ['who builds dependable AI systems ', 1],
-            ['that turn messy data into ', 0],
-            ['decisions people can act on.', 1]
+            ["I'm a data science graduate ", 0],
+            ['building reliable data pipelines ', 1],
+            ['and intelligent AI systems ', 0],
+            ['that solve real-world problems.', 1]
           ]}
         />
 
@@ -287,9 +337,9 @@ function About() {
 
           <Reveal as="p" className="sub">
             My software engineering foundation shapes
-            how I approach AI: build the complete
-            product, test its behaviour and make
-            the results understandable.
+            how I approach data and AI: build reliable
+            pipelines, develop intelligent applications
+            and turn information into meaningful outcomes.
           </Reveal>
 
           <Reveal delay={120}>
@@ -353,7 +403,7 @@ function About() {
           </Reveal>
 
           {facts.map(([k, v], i) => {
-            const I = factIcons[i]
+            const I = factIcons[i] || LuCode
 
             return (
               <Reveal
@@ -413,6 +463,7 @@ function About() {
   )
 }
 
+
 /* ============ Personal Story ============ */
 
 function DataStory() {
@@ -458,6 +509,7 @@ function DataStory() {
   )
 }
 
+
 function StoryText({ text }) {
   return (
     <>
@@ -479,6 +531,7 @@ function StoryText({ text }) {
     </>
   )
 }
+
 
 function StoryPage() {
   return (
@@ -531,6 +584,7 @@ function StoryPage() {
   )
 }
 
+
 /* ============ What I Do ============ */
 
 function Services() {
@@ -546,8 +600,8 @@ function Services() {
         <Headline
           className="h2"
           parts={[
-            ['Applied AI, ', 0],
-            ['from raw data to working product.', 1]
+            ['Data Engineering & AI, ', 0],
+            ['from raw data to intelligent solutions.', 1]
           ]}
         />
 
@@ -603,15 +657,16 @@ function Services() {
   )
 }
 
-/* ============ Toolkit ============ */
+
+/* ============ Technical Toolkit ============ */
 
 const gIcons = [
   LuCode,
+  LuDatabase,
+  LuChartColumn,
   LuCpu,
   LuWorkflow,
-  LuDatabase,
-  LuServer,
-  LuChartColumn
+  LuServer
 ]
 
 const spans = [
@@ -624,13 +679,14 @@ const spans = [
 ]
 
 const blurb = [
-  'Core languages and the data stack underneath everything.',
-  'Classical ML, deep learning and the discipline of evaluation.',
-  'Agent frameworks, models and protocols for tool use.',
-  'Retrieval, reranking and measuring answer quality.',
-  'Tracking, serving, containers and shipping.',
-  'Turning analysis into something readable.'
+  'Programming languages, databases and foundations for reliable data systems.',
+  'Cloud data platforms, ingestion pipelines and scalable transformations.',
+  'Transforming curated data into actionable business intelligence.',
+  'Applied machine learning, feature engineering and model evaluation.',
+  'Intelligent agents, retrieval systems and evidence-grounded responses.',
+  'Engineering, evaluating and deploying reliable AI applications.'
 ]
+
 
 function Toolkit() {
   const names = skills.flatMap(s => s[1])
@@ -655,7 +711,7 @@ function Toolkit() {
         <div className="tk">
 
           {skills.map(([g, items], i) => {
-            const I = gIcons[i]
+            const I = gIcons[i] || LuCode
 
             return (
               <Reveal
@@ -663,7 +719,7 @@ function Toolkit() {
                 v="clip"
                 delay={(i % 2) * 110}
                 className={
-                  'tcard ' + spans[i]
+                  'tcard ' + (spans[i] || 's6')
                 }
               >
 
@@ -718,26 +774,47 @@ function Toolkit() {
   )
 }
 
+
 /* ============ Projects ============ */
 
 function Stack() {
   const ref = useRef(null)
 
-  // Reveal each card once, without measuring layout on every scroll frame.
   useEffect(() => {
     const stack = ref.current
-    if (!stack || reduced() || !('IntersectionObserver' in window)) return
 
-    const cards = Array.from(stack.querySelectorAll('.pcard'))
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return
-        entry.target.classList.add('project-visible')
-        observer.unobserve(entry.target)
-      })
-    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' })
+    if (
+      !stack ||
+      reduced() ||
+      !('IntersectionObserver' in window)
+    ) {
+      return
+    }
+
+    const cards = Array.from(
+      stack.querySelectorAll('.pcard')
+    )
+
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return
+
+          entry.target.classList.add(
+            'project-visible'
+          )
+
+          observer.unobserve(entry.target)
+        })
+      },
+      {
+        threshold: 0.08,
+        rootMargin: '0px 0px -24px 0px'
+      }
+    )
 
     stack.classList.add('project-reveal-ready')
+
     cards.forEach(card => observer.observe(card))
 
     return () => observer.disconnect()
@@ -806,6 +883,7 @@ function Stack() {
                 </div>
 
                 <span className="pill on-dark">
+
                   <span>
                     View case study
                   </span>
@@ -813,6 +891,7 @@ function Stack() {
                   <i>
                     <LuArrowUpRight />
                   </i>
+
                 </span>
 
               </div>
@@ -820,10 +899,12 @@ function Stack() {
             </div>
 
             <div className="pc-r">
+
               <Thumb
                 kind={p.thumb}
                 img={p.img}
               />
+
             </div>
 
           </div>
@@ -834,6 +915,7 @@ function Stack() {
     </div>
   )
 }
+
 
 function Projects() {
   return (
@@ -860,7 +942,8 @@ function Projects() {
   )
 }
 
-/* ============ Experience ============ */
+
+/* ============ Professional Experience ============ */
 
 const carry = [
   [
@@ -884,6 +967,7 @@ const carry = [
     'Balance the technical solution with its practical value.'
   ]
 ]
+
 
 function Experience() {
   const roleIc = [
@@ -911,7 +995,7 @@ function Experience() {
         <div className="roles">
 
           {experience.map((e, k) => {
-            const I = roleIc[k]
+            const I = roleIc[k] || LuHeadset
 
             return (
               <Reveal
@@ -969,11 +1053,12 @@ function Experience() {
 
           <Reveal v="fade">
             <h3 className="sh">
-              What I carry into AI work
+              What I carry into data and AI work
             </h3>
           </Reveal>
 
           <ul>
+
             {carry.map(([I, t, d], i) => (
               <Reveal
                 as="li"
@@ -997,6 +1082,7 @@ function Experience() {
 
               </Reveal>
             ))}
+
           </ul>
 
         </div>
@@ -1006,6 +1092,7 @@ function Experience() {
   )
 }
 
+
 /* ============ Education ============ */
 
 const eduLv = [
@@ -1014,6 +1101,7 @@ const eduLv = [
   'Diploma',
   'Degree'
 ]
+
 
 function Education() {
   const ref = useRef(null)
@@ -1078,13 +1166,10 @@ function Education() {
 
               <Reveal
                 v="clip"
-                className="bcard"
+                className="tl-card"
               >
 
-                <span
-                  className="outline-n"
-                  aria-hidden="true"
-                >
+                <span className="outline-n">
                   {pad(i + 1)}
                 </span>
 
@@ -1107,6 +1192,7 @@ function Education() {
     </section>
   )
 }
+
 
 /* ============ Contact ============ */
 
@@ -1161,7 +1247,8 @@ function Contact() {
               challenge in mind? Send a note
               with a little context. I welcome
               thoughtful conversations about
-              AI engineering work.
+              data engineering, machine learning
+              and intelligent applications.
             </Reveal>
 
             <ul className="c-links">
@@ -1194,7 +1281,10 @@ function Contact() {
 
                       <b>
                         {real(v)
-                          ? v.replace(/^https?:\/\//, '')
+                          ? v.replace(
+                            /^https?:\/\//,
+                            ''
+                          )
                           : 'Available on request'}
                       </b>
 
@@ -1269,6 +1359,7 @@ function Contact() {
   )
 }
 
+
 /* ============ Main Application ============ */
 
 export default function App() {
@@ -1277,12 +1368,17 @@ export default function App() {
   )
 
   const [ready, setReady] = useState(false)
+
   const [act, setAct] = useState('')
+
   const [menu, setMenu] = useState(false)
+
   const progressRef = useRef(null)
+
   const activeRef = useRef('')
 
   useSmoothScroll()
+
 
   /* Card pointer animation */
 
@@ -1321,18 +1417,38 @@ export default function App() {
     }
   }, [])
 
-  /* Pause decorative marquee outside the viewport. */
+
+  /* Pause decorative marquee outside viewport */
+
   useEffect(() => {
-    if (!('IntersectionObserver' in window)) return
-    const elements = document.querySelectorAll('.marq > div')
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        entry.target.style.animationPlayState = entry.isIntersecting ? 'running' : 'paused'
+    if (!('IntersectionObserver' in window)) {
+      return
+    }
+
+    const elements = document.querySelectorAll(
+      '.marq > div'
+    )
+
+    const observer = new IntersectionObserver(
+      entries => {
+        for (const entry of entries) {
+          entry.target.style.animationPlayState =
+            entry.isIntersecting
+              ? 'running'
+              : 'paused'
+        }
       }
+    )
+
+    elements.forEach(el => {
+      el.style.animationPlayState = 'paused'
+
+      observer.observe(el)
     })
-    elements.forEach(el => { el.style.animationPlayState = 'paused'; observer.observe(el) })
+
     return () => observer.disconnect()
   }, [route, ready])
+
 
   /* Track route changes */
 
@@ -1351,14 +1467,26 @@ export default function App() {
     }
   }, [])
 
+
   /* Scroll progress indicator */
 
   useScrollFrame(() => {
     const progress = progressRef.current
+
     if (!progress) return
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight)
-    progress.style.transform = `scaleX(${clamp(scrollY / maxScroll)})`
+
+    const maxScroll = Math.max(
+      1,
+      document.documentElement.scrollHeight -
+      innerHeight
+    )
+
+    progress.style.transform =
+      `scaleX(${clamp(scrollY / maxScroll)})`
   })
+
+
+  /* Application routes */
 
   const pid = route.startsWith('#/project/')
     ? route.slice(10)
@@ -1370,7 +1498,8 @@ export default function App() {
     pid || storyRoute
   )
 
-  /* FIXED: Handle page navigation */
+
+  /* Handle page navigation */
 
   useEffect(() => {
     if (innerPage) {
@@ -1395,6 +1524,7 @@ export default function App() {
     }
   }, [route, innerPage])
 
+
   /* Mobile menu behaviour */
 
   useEffect(() => {
@@ -1407,12 +1537,19 @@ export default function App() {
     }
   }, [menu])
 
+
   /* Active navigation indicator */
 
   useScrollFrame(() => {
     if (innerPage) {
       const next = pid ? 'projects' : 'about'
-      if (activeRef.current !== next) { activeRef.current = next; setAct(next) }
+
+      if (activeRef.current !== next) {
+        activeRef.current = next
+
+        setAct(next)
+      }
+
       return
     }
 
@@ -1430,10 +1567,15 @@ export default function App() {
       }
     })
 
-    if (activeRef.current !== cur) { activeRef.current = cur; setAct(cur) }
+    if (activeRef.current !== cur) {
+      activeRef.current = cur
+
+      setAct(cur)
+    }
   }, [innerPage, pid])
 
-  /* FIXED: Navigation handler */
+
+  /* Navigation handler */
 
   const go = id => e => {
     e.preventDefault()
@@ -1462,6 +1604,7 @@ export default function App() {
     scrollToId(id)
   }
 
+
   return (
     <>
 
@@ -1474,12 +1617,16 @@ export default function App() {
       <div
         ref={progressRef}
         className="progress"
-        style={{ transform: 'scaleX(0)' }}
+        style={{
+          transform: 'scaleX(0)'
+        }}
       />
 
-      {/* Navbar — no name or logo */}
+
+      {/* Navbar */}
 
       <header className="nav">
+
         <div className="nav-in">
 
           <nav aria-label="Primary">
@@ -1513,7 +1660,9 @@ export default function App() {
           </button>
 
         </div>
+
       </header>
+
 
       {/* Mobile Navigation */}
 
@@ -1530,17 +1679,22 @@ export default function App() {
             key={id}
             href={'#' + id}
             onClick={go(id)}
-            style={{ '--i': i }}
+            style={{
+              '--i': i
+            }}
           >
+
             <small>
               {pad(i + 1)}
             </small>
 
             {label}
+
           </a>
         ))}
 
       </div>
+
 
       {/* Pages */}
 
@@ -1558,18 +1712,29 @@ export default function App() {
       ) : (
 
         <main>
+
           <Hero ready={ready} />
+
           <About />
+
           <DataStory />
+
           <Services />
+
           <Toolkit />
+
           <Projects />
+
           <Experience />
+
           <Education />
+
           <Contact />
+
         </main>
 
       )}
+
 
       {/* Footer */}
 
@@ -1584,7 +1749,7 @@ export default function App() {
           <div className="f-row">
 
             <span>
-              Generative AI · Applied Machine Learning · Data Science
+              Data Engineering · AI/ML Engineering · Data Science
             </span>
 
             <span>

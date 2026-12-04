@@ -2,7 +2,7 @@
 export const me = {
   name: 'Mohamed Akshan',
   short: 'Akshan',
-  role: 'Generative AI · Applied Machine Learning · Data Science',
+  role: 'Data Engineering · AI/ML Engineering',
   email: 'mohamedakshan.dev@gmail.com',
   phone: '',
   linkedin: 'https://www.linkedin.com/in/akshan-mohamed-ashraf',
@@ -10,64 +10,65 @@ export const me = {
   cv: '',
   formEndpoint: '/api/contact',
 
-  summary: 'I bring a software engineering foundation to machine learning. My projects span customer feedback intelligence, financial risk and analytics, with an interest in making technical work practical for the people using it.',
+  summary: 'I am a First Class Honours Data Science graduate with a software engineering foundation, focused on Data Engineering and AI/ML Engineering. I build cloud-based data pipelines, analytical solutions and intelligent applications that address real-world business challenges.',
 
   about: [
-    'I care about the decisions a system helps someone make, not only the model behind it.',
-    'My approach connects problem understanding, engineering and measurable results.'
+    'I care about the reliability of data, the intelligence of systems and the decisions they help people make.',
+    'My approach connects data engineering, machine learning, software development and real-world business needs.'
   ]
 }
 
 
 export const focus = [
   {
-    t: 'Agentic AI & RAG',
-    d: 'Multi-agent systems that retrieve, reason and check their own sources.',
+    t: 'Cloud Data Engineering',
+    d: 'Building reliable data pipelines that transform raw information into structured, analytics-ready datasets.',
+    rows: [
+      'Azure Data Factory',
+      'Azure Data Lake Storage Gen2',
+      'Azure Databricks and PySpark',
+      'ETL and ELT pipelines',
+      'Medallion architecture',
+      'Azure Synapse Analytics'
+    ]
+  },
+
+  {
+    t: 'Data Analytics & Business Intelligence',
+    d: 'Turning structured data into meaningful insights that support real-world business decisions.',
+    rows: [
+      'SQL-based analytical queries',
+      'Data modelling and transformation',
+      'Data cleaning and validation',
+      'Power BI and Tableau',
+      'Exploratory data analysis',
+      'KPI design and reporting'
+    ]
+  },
+
+  {
+    t: 'Generative & Agentic AI',
+    d: 'Developing intelligent systems that retrieve information, reason across tools and deliver evidence-grounded responses.',
     rows: [
       'LangGraph multi-agent workflows',
       'Hybrid retrieval and reranking',
+      'Model Context Protocol',
       'Guardrails and source citations',
-      'Corrective search',
-      'Evaluation with RAGAS',
-      'Observability with Langfuse'
+      'Corrective retrieval',
+      'Evaluation and observability'
     ]
   },
 
   {
-    t: 'Applied Machine Learning',
-    d: 'Models that are explainable, measured honestly and tracked from the first experiment.',
+    t: 'Applied Machine Learning & AI Engineering',
+    d: 'Developing, evaluating and integrating machine learning models into practical software applications.',
     rows: [
       'Feature engineering',
       'Model benchmarking',
-      'Interpretable modelling',
-      'Experiment tracking with MLflow',
       'Classification and regression',
-      'Held-out evaluation'
-    ]
-  },
-
-  {
-    t: 'AI Engineering',
-    d: 'The path from a notebook to a service people can actually use.',
-    rows: [
+      'Experiment tracking with MLflow',
       'Inference APIs with FastAPI',
-      'React interfaces for models',
-      'PostgreSQL data layer',
-      'Deployment on Vercel and GCP',
-      'Git-based workflows'
-    ]
-  },
-
-  {
-    t: 'Analytics & BI',
-    d: 'Numbers and dashboards that answer the question that was actually asked.',
-    rows: [
-      'KPI design',
-      'Exploratory data analysis',
-      'Data cleaning and outlier analysis',
-      'Tableau dashboards',
-      'Python visual analysis',
-      'Stakeholder reporting'
+      'Full-stack AI application development'
     ]
   }
 ]
@@ -76,36 +77,80 @@ export const focus = [
 export const process = [
   [
     'Understand the Problem',
-    'Identify the real-world challenge, business objectives, and expected outcomes.'
+    'Identify the real-world challenge, business objectives and expected outcomes.'
   ],
   [
     'Explore the Domain & Data',
-    'Understand domain context, analyze data, and uncover meaningful patterns.'
+    'Understand domain context, source systems, data quality and meaningful relationships.'
   ],
   [
     'Design & Build',
-    'Engineer features, develop models, and integrate intelligent AI solutions.'
+    'Develop reliable data pipelines, analytical workflows, machine learning models and intelligent applications.'
   ],
   [
     'Evaluate & Optimize',
-    'Validate performance, analyze errors, and improve accuracy, reliability, and efficiency.'
+    'Validate data quality, model performance, system reliability and efficiency.'
   ],
   [
     'Deploy & Monitor',
-    'Deliver scalable AI applications through APIs, deployment, and continuous monitoring.'
+    'Deliver maintainable data solutions and AI applications through cloud services, APIs and monitoring.'
   ]
 ]
 
 
 export const skills = [
   [
-    'Programming & Data',
-    ['Python', 'SQL', 'PostgreSQL', 'Pandas', 'NumPy', 'JavaScript']
+    'Programming & Databases',
+    [
+      'Python',
+      'SQL',
+      'PostgreSQL',
+      'Pandas',
+      'NumPy',
+      'PySpark'
+    ]
   ],
+
+  [
+    'Cloud & Data Engineering',
+    [
+      'Microsoft Azure',
+      'Azure Data Factory',
+      'Azure Data Lake Storage Gen2',
+      'Azure Databricks',
+      'Azure Synapse Analytics',
+      'ETL / ELT',
+      'Medallion Architecture'
+    ]
+  ],
+
+  [
+    'Analytics & Business Intelligence',
+    [
+      'Power BI',
+      'Tableau',
+      'Data Modelling',
+      'Data Transformation',
+      'EDA',
+      'Matplotlib',
+      'Seaborn',
+      'Statistical analysis',
+      'KPI reporting'
+    ]
+  ],
+
   [
     'Machine Learning & Deep Learning',
-    ['Scikit-learn', 'XGBoost', 'TensorFlow', 'NLP', 'EDA']
+    [
+      'Scikit-learn',
+      'XGBoost',
+      'TensorFlow',
+      'NLP',
+      'Feature engineering',
+      'Model evaluation'
+    ]
   ],
+
   [
     'Generative & Agentic AI',
     [
@@ -115,30 +160,29 @@ export const skills = [
       'LangGraph',
       'Gemini',
       'MCP',
-      'Prompt engineering',
-      'Tool calling'
-    ]
-  ],
-  [
-    'Vector Search & Evaluation',
-    [
+      'RAG',
       'Pinecone',
       'FAISS',
       'ChromaDB',
       'Qdrant',
       'BM25',
       'Cohere',
+      'Prompt engineering',
+      'Tool calling',
       'Semantic search',
-      'RAGAS',
-      'Langfuse'
+      'Guardrails'
     ]
   ],
+
   [
-    'MLOps & Engineering',
+    'AI Engineering & MLOps',
     [
       'MLflow',
       'FastAPI',
       'REST APIs',
+      'RAGAS',
+      'Langfuse',
+      'Docker',
       'Git',
       'GitHub',
       'React',
@@ -146,21 +190,19 @@ export const skills = [
       'GCP',
       'Neon'
     ]
-  ],
-  [
-    'Analytics & Visualization',
-    [
-      'Tableau',
-      'Matplotlib',
-      'Seaborn',
-      'Statistical analysis',
-      'KPI reporting'
-    ]
   ]
 ]
 
 
 export const concepts = [
+  'ETL and ELT',
+  'Medallion architecture',
+  'Data ingestion',
+  'Data transformation',
+  'Data quality',
+  'Data lake architecture',
+  'Data modelling',
+  'SQL analytics',
   'Supervised learning',
   'Feature engineering',
   'Model evaluation',
@@ -180,7 +222,7 @@ export const concepts = [
 
 export const education = [
   {
-    t: 'BSc (Hons) in Data Science',
+    t: 'BSc (Hons) Data Science — First Class Honours',
     s: 'Cardiff Metropolitan University · ICBT Campus'
   },
   {
@@ -233,9 +275,9 @@ export const media = {
 
 export const facts = [
   ['Foundation', 'Software Engineering'],
-  ['Specialism', 'Applied AI and ML'],
+  ['Specialism', 'Data Engineering & AI/ML'],
   ['Perspective', 'Design + customer experience'],
-  ['Academic path', 'Data Science at Cardiff Met']
+  ['Academic Achievement', 'First Class Honours']
 ]
 
 
@@ -253,7 +295,7 @@ export const eduPath = [
     s: 'Cardiff Metropolitan University · ICBT Campus'
   },
   {
-    t: 'BSc (Hons) in Data Science',
+    t: 'BSc (Hons) Data Science — First Class Honours',
     s: 'Cardiff Metropolitan University · ICBT Campus'
   }
 ]
@@ -262,7 +304,173 @@ export const eduPath = [
 export const projects = [
 
   // =====================================================
-  // PROJECT 01 — DOTLINK
+  // PROJECT 01 — ADVENTUREWORKS
+  // AZURE END-TO-END DATA ENGINEERING
+  // =====================================================
+
+  {
+    id: 'adventureworks',
+    thumb: 'adventureworks',
+
+    title: 'AdventureWorks',
+    kind: 'Cloud Data Engineering & Business Intelligence',
+    tagline: 'Azure End-to-End Data Engineering',
+
+    sub: 'Transforming fragmented business data into structured, analytics-ready information through a cloud-based medallion architecture',
+
+    short: 'An Azure data engineering project featuring parameterised ingestion pipelines, Azure Data Lake Storage, PySpark transformations and SQL-based analytical serving through a Bronze, Silver and Gold architecture.',
+
+    gh: 'https://github.com/Mohamed-Akshan/Adventure-Works-Data-Engineering-Project',
+
+    live: '',
+
+    tools: [
+      'Azure Data Factory',
+      'Azure Databricks',
+      'Azure Synapse Analytics',
+      'Azure Data Lake Storage Gen2',
+      'Python',
+      'PySpark',
+      'SQL',
+      'Power BI',
+      'GitHub'
+    ],
+
+    problem: [
+      'Businesses generate large amounts of information across different operational areas, including sales transactions, customer records, products, product categories and geographical territories. Although each dataset contains valuable information, understanding overall business performance requires bringing these records together in a consistent and reliable manner.',
+
+      'Consider a sales manager who wants to identify the best-performing products, understand which territories generate the most revenue or examine how customer purchasing behaviour changes over time. If the relevant information is scattered across multiple CSV files and disconnected systems, answering these questions requires repeated manual extraction, cleaning and analysis.',
+
+      'A traditional approach might involve manually importing every dataset into spreadsheets, applying transformations separately and repeating the same process whenever new records become available. This creates unnecessary work and makes it difficult to maintain consistent analytical results.',
+
+      'The challenge is not simply to store business data in the cloud. It is to design a structured data lifecycle where ingestion, storage, transformation and analytical serving operate together, with each stage having a clearly defined responsibility.',
+
+      'This project uses the AdventureWorks sample business datasets to explore how Microsoft Azure services can be integrated into a reusable data engineering architecture that prepares source information for business intelligence and analytical workloads.'
+    ],
+
+    solution: [
+      'I developed an Azure-based data engineering project around the medallion architecture, separating the data lifecycle into Bronze, Silver and Gold layers. This separation allows raw source data, transformed datasets and business-oriented analytical views to serve different purposes within the same architecture.',
+
+      'The ingestion layer uses Azure Data Factory to retrieve AdventureWorks CSV datasets from GitHub and store them in Azure Data Lake Storage Gen2. I initially developed a static ingestion pipeline to understand how linked services, datasets and copy activities work together.',
+
+      'Instead of maintaining a separate static pipeline for every dataset, I extended the ingestion process into a parameterised workflow. Azure Data Factory Lookup and ForEach activities use source and destination metadata to drive repeated ingestion operations through a reusable Copy Data activity.',
+
+      'The Bronze layer preserves the ingested source files before transformation. Azure Databricks and PySpark notebooks provide the processing layer, where raw datasets can be cleaned, transformed and organised into structured Silver-layer datasets.',
+
+      'Azure Synapse Analytics provides the SQL-based analytical serving layer. The Gold-layer design exposes curated information through business-oriented SQL views and is intended to support downstream reporting and analytical queries.',
+
+      'Power BI forms the intended business intelligence layer, consuming analytical data from Azure Synapse Analytics. The project focuses on understanding how a complete cloud data engineering architecture operates, including data movement, transformation, storage access and service integration.'
+    ],
+
+    arch: [
+      [
+        'AdventureWorks Source Data',
+        'Business datasets stored as CSV files in GitHub provide sales, product, customer and geographical information.'
+      ],
+      [
+        'Azure Data Factory — Metadata Lookup',
+        'The ingestion workflow reads metadata describing source file locations and destination storage paths.'
+      ],
+      [
+        'Dynamic ForEach Pipeline',
+        'The ForEach activity iterates over dataset metadata and passes file-specific parameters to a reusable ingestion activity.'
+      ],
+      [
+        'Copy Data Activity',
+        'Azure Data Factory retrieves source datasets and writes them to the designated Azure Data Lake Storage containers and folders.'
+      ],
+      [
+        'Bronze Layer — ADLS Gen2',
+        'Raw source datasets are retained in cloud storage before transformation, preserving the original ingested information.'
+      ],
+      [
+        'Azure Databricks & PySpark',
+        'Notebook-based processing handles data preparation, schema changes and transformations required for analytical consumption.'
+      ],
+      [
+        'Silver Layer — Transformed Data',
+        'Structured and transformed datasets are organised separately from the raw source information.'
+      ],
+      [
+        'Azure Synapse Serverless SQL',
+        'The SQL serving layer provides an interface for querying prepared datasets and defining business-oriented analytical views.'
+      ],
+      [
+        'Gold Layer — Analytical Views',
+        'Curated SQL views organise prepared business information for downstream analytical workloads.'
+      ],
+      [
+        'Power BI — Business Intelligence',
+        'The intended reporting layer connects to the analytical serving architecture to present business KPIs and interactive insights.'
+      ]
+    ],
+
+    features: [
+      'End-to-end Azure cloud data engineering architecture',
+      'GitHub-based AdventureWorks CSV source datasets',
+      'Azure Data Factory linked services and datasets',
+      'Static ingestion pipeline as the initial implementation',
+      'Dynamic and parameterised ingestion workflows',
+      'Metadata-driven dataset ingestion using Lookup and ForEach activities',
+      'Reusable Copy Data activity with dynamic source and destination parameters',
+      'Azure Data Lake Storage Gen2 for centralised cloud storage',
+      'Bronze, Silver and Gold medallion architecture',
+      'Azure Databricks notebook-based data processing',
+      'PySpark-based data cleaning and transformation',
+      'Separation of raw source data and processed datasets',
+      'Azure Synapse serverless SQL analytical serving design',
+      'SQL views for business-oriented data consumption',
+      'Architecture designed for downstream Power BI reporting',
+      'Hands-on troubleshooting of cloud storage access and service integration'
+    ],
+
+    metrics: [],
+
+    metricNote: 'Project architecture and engineering capabilities rather than benchmark or production performance claims.',
+
+    resultSummary: 'Metadata-driven Azure data pipeline',
+
+    outcomes: [
+      [
+        'Reusable Data Ingestion',
+        'A parameterised Azure Data Factory workflow supports ingestion across multiple datasets without requiring a separate static pipeline for each source file.'
+      ],
+      [
+        'Structured Data Lifecycle',
+        'The medallion architecture separates raw source information, transformed datasets and analytical consumption into clearly defined stages.'
+      ],
+      [
+        'Cloud Data Processing',
+        'Azure Databricks and PySpark provide a practical foundation for transforming and preparing business datasets within a cloud environment.'
+      ],
+      [
+        'SQL Analytical Serving',
+        'Azure Synapse Analytics and business-oriented SQL views establish the intended analytical access layer for curated data.'
+      ],
+      [
+        'Business Intelligence Readiness',
+        'The architecture is designed to connect prepared datasets with downstream Power BI reporting and business intelligence workloads.'
+      ]
+    ],
+
+    learned: [
+      'Building the initial static Azure Data Factory pipeline helped me understand how linked services, datasets, source connections, destination storage and Copy Data activities work together. Extending it into a dynamic workflow demonstrated why reusable pipeline design matters in data engineering.',
+
+      'Working with pipeline parameters, Lookup activities and ForEach expressions strengthened my understanding of metadata-driven ingestion. Rather than creating separate workflows for every dataset, I learned how a single workflow can be adapted to different source files and destination paths.',
+
+      'The medallion architecture demonstrated the importance of separating raw data from transformed and business-ready information. Each layer has a different responsibility, making the overall data lifecycle easier to understand and maintain.',
+
+      'Working with Azure Databricks and PySpark strengthened my understanding of cloud-based data transformation, schema management and notebook-driven processing.',
+
+      'Troubleshooting cloud service integration also showed me that data engineering involves more than writing transformation code. Storage access, credentials, permissions, compute configuration and the relationships between services are equally important.',
+
+      'This project helped me understand how data engineering supports both business intelligence and artificial intelligence. Reliable, structured and accessible data is the foundation for trustworthy analytics, machine learning models and intelligent applications.'
+    ]
+  },
+
+
+  // =====================================================
+  // PROJECT 02 — DOTLINK
   // =====================================================
 
   {
@@ -275,36 +483,75 @@ export const projects = [
     short: 'An AI-powered workspace for designers and marketing managers to manage clients, projects, tasks and finances through a single dashboard or natural-language conversations with Dottie.',
     gh: 'https://github.com/Mohamed-Akshan/DotLink',
     live: 'https://dotlink-studio.vercel.app/',
+
     tools: [
       'React', 'FastAPI', 'LangGraph', 'PostgreSQL', 'Python',
       'JavaScript', 'LangChain', 'OpenAI', 'Gemini', 'SQLAlchemy',
       'Pydantic', 'JWT', 'Argon2', 'REST APIs', 'Langfuse',
       'Recharts', 'ReportLab'
     ],
+
     problem: [
       'During my time as a graphic designer, I realised that creating designs was only one part of the job. Freelance designers and creative teams also have to communicate with clients, prepare quotations, manage revisions, track deadlines, create invoices and record payments. These responsibilities often take valuable time away from the actual creative work.',
+
       'Consider a freelance designer working on a branding package for a new client. Before the design work begins, the designer needs to record the client details, agree on the scope, prepare a quotation and confirm the deadline. As the work progresses, revisions and deliverables must be tracked, approvals recorded, an invoice prepared and payments followed up.',
+
       'Although these activities belong to the same project, the information is often scattered across WhatsApp conversations, spreadsheets, emails and separate financial tools. Answering a simple question such as whether a quotation has been accepted, which tasks are overdue or how much a client still owes can require checking several places.',
+
       'For a freelance designer or marketing manager handling multiple clients and campaigns, these disconnected workflows make it easier to overlook deadlines, miss approvals or lose track of payments. This made me wonder: what if these operations could live in one place, and what if managing them was as simple as having a conversation?'
     ],
+
     solution: [
       'That experience inspired me to build DotLink, an AI-powered creative operations workspace designed especially for graphic designers, freelance designers, creative teams and marketing managers. Although its workflow reflects the needs of creative professionals, other service-based businesses can use it to organise their clients, projects, tasks and finances.',
+
       'DotLink brings client profiles, projects, tasks, service rates, quotations, invoices, payments and expenses into a connected workspace. Users can work through the dashboard or interact with Dottie, the built-in AI assistant. For example, a user can ask Dottie to prepare a quotation using their existing service rates, update a project deadline, record an advance payment or find overdue tasks.',
+
       'The important distinction is that Dottie goes beyond answering questions. It retrieves authorised records, determines which business tools are needed, identifies missing details and prepares create or update operations. Before any AI-initiated modification is executed, the user can review, edit where supported, approve or decline the proposal. Backend services validate the request and carry out the approved action.',
+
       'I built a supervisor-led LangGraph workflow with three specialist agents covering operations, finance and analytics. They use workspace-scoped tools through a FastAPI backend, while SQLAlchemy and PostgreSQL manage persistent business records. Financial calculations are performed by backend code rather than by the language model. JWT authentication, structured validation, domain guardrails and approval checks help keep actions within the intended workspace.',
+
       'The React interface also includes task views, financial dashboards and downloadable documents and reports. OpenAI and Gemini support the model configuration, and Langfuse provides workflow tracing. The goal is to reduce repetitive administration while keeping business owners in control of their work and data.'
     ],
+
     arch: [
-      ['User Request', 'A user asks Dottie to retrieve information or carry out a business task through the React workspace.'],
-      ['FastAPI & Guardrails', 'The backend checks authentication, workspace access and whether the request fits the business domain.'],
-      ['Supervisor Agent', 'The LangGraph supervisor interprets the request and routes it to the appropriate specialist.'],
-      ['Operations, Finance & Analytics Agents', 'Specialist agents handle operational records, financial workflows or business reporting according to the request.'],
-      ['Workspace Tools & Validation', 'Structured tools retrieve relevant records and validate inputs against backend business rules.'],
-      ['Read or Write Proposal', 'Read requests return authorised information; proposed modifications are prepared for review.'],
-      ['Human Approval', 'The user reviews and approves or declines the proposed change before execution.'],
-      ['Approved Execution', 'Backend services revalidate the approved action, update PostgreSQL and return the execution result.'],
-      ['Response & Observability', 'Dottie communicates the result while Langfuse traces the AI workflow.']
+      [
+        'User Request',
+        'A user asks Dottie to retrieve information or carry out a business task through the React workspace.'
+      ],
+      [
+        'FastAPI & Guardrails',
+        'The backend checks authentication, workspace access and whether the request fits the business domain.'
+      ],
+      [
+        'Supervisor Agent',
+        'The LangGraph supervisor interprets the request and routes it to the appropriate specialist.'
+      ],
+      [
+        'Operations, Finance & Analytics Agents',
+        'Specialist agents handle operational records, financial workflows or business reporting according to the request.'
+      ],
+      [
+        'Workspace Tools & Validation',
+        'Structured tools retrieve relevant records and validate inputs against backend business rules.'
+      ],
+      [
+        'Read or Write Proposal',
+        'Read requests return authorised information; proposed modifications are prepared for review.'
+      ],
+      [
+        'Human Approval',
+        'The user reviews and approves or declines the proposed change before execution.'
+      ],
+      [
+        'Approved Execution',
+        'Backend services revalidate the approved action, update PostgreSQL and return the execution result.'
+      ],
+      [
+        'Response & Observability',
+        'Dottie communicates the result while Langfuse traces the AI workflow.'
+      ]
     ],
+
     features: [
       'Supervisor-led multi-agent workflow with operations, finance and analytics specialists',
       'Natural-language retrieval, creation and editing of supported business records',
@@ -319,23 +566,38 @@ export const projects = [
       'OpenAI and Gemini model configuration with Langfuse observability',
       'Responsive React interface and FastAPI REST services'
     ],
+
     metrics: [],
+
     metricNote: 'workflow capabilities, not benchmark scores.',
+
     resultSummary: 'Human-approved AI actions',
+
     outcomes: [
-      ['Connected workflow', 'Manage the path from client and quotation to project, invoice, payment and expenses in one workspace.'],
-      ['Controlled AI actions', 'Review proposed changes before execution; enforce authorisation and business validation on the backend.'],
-      ['Financial visibility', 'Review cash-basis business performance and generate reports without relying on the language model for financial arithmetic.']
+      [
+        'Connected workflow',
+        'Manage the path from client and quotation to project, invoice, payment and expenses in one workspace.'
+      ],
+      [
+        'Controlled AI actions',
+        'Review proposed changes before execution; enforce authorisation and business validation on the backend.'
+      ],
+      [
+        'Financial visibility',
+        'Review cash-basis business performance and generate reports without relying on the language model for financial arithmetic.'
+      ]
     ],
+
     learned: [
       'Building DotLink taught me that an AI assistant which acts on business data needs a different level of care from an assistant that only generates text. Authorisation, validation, approval and execution must be designed together.',
+
       'Connecting a conversational interface to reliable CRUD operations, financial rules and a usable dashboard showed me how full-stack engineering and agentic AI can complement each other. I have not measured time savings or productivity improvements, so the case study focuses on the implemented workflow rather than unsupported performance claims.'
     ]
   },
 
 
   // =====================================================
-  // PROJECT 02 — ZIPRO
+  // PROJECT 03 — ZIPRO
   // =====================================================
 
   {
@@ -464,7 +726,7 @@ export const projects = [
 
 
   // =====================================================
-  // PROJECT 03 — STOREBRIDGE MCP
+  // PROJECT 04 — STOREBRIDGE MCP
   // =====================================================
 
   {
@@ -598,13 +860,13 @@ export const projects = [
 
 
   // =====================================================
-  // PROJECT 04 — CREDIT RISK
-  // ORIGINAL CONTENT PRESERVED
+  // PROJECT 05 — CREDIT RISK
   // =====================================================
 
   {
     id: 'credit-risk',
     thumb: 'credit',
+
     title: 'Credit Risk Prediction',
     kind: 'ML-Powered Lending Risk Assessment',
     sub: 'Default prediction served through a FastAPI endpoint',
@@ -638,15 +900,42 @@ export const projects = [
     ],
 
     arch: [
-      ['Data sources', 'Financial, loan and credit-bureau records'],
-      ['Data consolidation', 'Join records and inspect data quality'],
-      ['Preprocessing & features', 'Encode/transform variables and engineer loan-to-income and delinquency features'],
-      ['Train/test split', 'Maintain a held-out evaluation set'],
-      ['Model benchmarking', 'Compare Logistic Regression, Random Forest and XGBoost'],
-      ['Experiment evaluation', 'Record metrics and candidate runs with MLflow'],
-      ['Model selection & packaging', 'Choose Logistic Regression and persist preprocessing plus model artifacts'],
-      ['FastAPI inference', 'Validate input and calculate default probability'],
-      ['React application', 'Present the result for human interpretation']
+      [
+        'Data sources',
+        'Financial, loan and credit-bureau records'
+      ],
+      [
+        'Data consolidation',
+        'Join records and inspect data quality'
+      ],
+      [
+        'Preprocessing & features',
+        'Encode/transform variables and engineer loan-to-income and delinquency features'
+      ],
+      [
+        'Train/test split',
+        'Maintain a held-out evaluation set'
+      ],
+      [
+        'Model benchmarking',
+        'Compare Logistic Regression, Random Forest and XGBoost'
+      ],
+      [
+        'Experiment evaluation',
+        'Record metrics and candidate runs with MLflow'
+      ],
+      [
+        'Model selection & packaging',
+        'Choose Logistic Regression and persist preprocessing plus model artifacts'
+      ],
+      [
+        'FastAPI inference',
+        'Validate input and calculate default probability'
+      ],
+      [
+        'React application',
+        'Present the result for human interpretation'
+      ]
     ],
 
     features: [
@@ -675,13 +964,13 @@ export const projects = [
 
 
   // =====================================================
-  // PROJECT 05 — SAMSUNG SALES
-  // ORIGINAL CONTENT PRESERVED
+  // PROJECT 06 — SAMSUNG SALES
   // =====================================================
 
   {
     id: 'samsung-sales',
     thumb: 'sales',
+
     title: 'Samsung Global Sales',
     kind: 'Revenue & Customer Intelligence Dashboard',
     sub: 'Three interactive Tableau dashboards on 2021–2024 sales',
@@ -713,12 +1002,30 @@ export const projects = [
     ],
 
     arch: [
-      ['Sales data', '15,500 records covering 2021–2024'],
-      ['Data profiling', 'Explore distributions, missing values and outliers with Python'],
-      ['Data preparation', 'Treat missing values and investigate unusual observations in context'],
-      ['Metric design', 'Define revenue, ASP, returns, QoQ growth and 5G contribution'],
-      ['Tableau dashboards', 'Build executive, product-pricing and customer-channel views'],
-      ['Interactive exploration', 'Filters, comparisons, drill-downs and insights']
+      [
+        'Sales data',
+        '15,500 records covering 2021–2024'
+      ],
+      [
+        'Data profiling',
+        'Explore distributions, missing values and outliers with Python'
+      ],
+      [
+        'Data preparation',
+        'Treat missing values and investigate unusual observations in context'
+      ],
+      [
+        'Metric design',
+        'Define revenue, ASP, returns, QoQ growth and 5G contribution'
+      ],
+      [
+        'Tableau dashboards',
+        'Build executive, product-pricing and customer-channel views'
+      ],
+      [
+        'Interactive exploration',
+        'Filters, comparisons, drill-downs and insights'
+      ]
     ],
 
     features: [

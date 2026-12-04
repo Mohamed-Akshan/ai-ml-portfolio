@@ -1,3 +1,4 @@
+
 import { useEffect, useRef } from 'react'
 
 
@@ -36,8 +37,10 @@ function Frame({ label, title, children }) {
 
     if (observer) observer.observe(svg)
     else visible = true
+
     document.addEventListener('visibilitychange', sync)
     motion.addEventListener?.('change', sync)
+
     sync()
 
     return () => {
@@ -103,6 +106,424 @@ function Frame({ label, title, children }) {
 
 
 // =====================================================
+// ADVENTUREWORKS — Azure Data Engineering
+// =====================================================
+
+function AdventureWorks() {
+  const services = [
+    {
+      name: 'GitHub',
+      detail: 'CSV source',
+      x: 44
+    },
+    {
+      name: 'Azure Data Factory',
+      detail: 'Lookup · ForEach',
+      x: 185
+    },
+    {
+      name: 'Azure Databricks',
+      detail: 'PySpark',
+      x: 326
+    },
+    {
+      name: 'Azure Synapse',
+      detail: 'Serverless SQL',
+      x: 467
+    }
+  ]
+
+  const layers = [
+    {
+      name: 'BRONZE',
+      label: 'Raw datasets',
+      color: '#b78b60',
+      x: 185
+    },
+    {
+      name: 'SILVER',
+      label: 'Transformed data',
+      color: '#b8bcc5',
+      x: 326
+    },
+    {
+      name: 'GOLD',
+      label: 'Analytical views',
+      color: '#d8b45c',
+      x: 467
+    }
+  ]
+
+  return (
+    <Frame
+      label="Illustrative AdventureWorks Azure data engineering architecture with metadata-driven ingestion, PySpark transformation, medallion layers and SQL analytical serving"
+      title="adventureworks / azure data platform"
+    >
+
+      {/* Architecture heading */}
+
+      <text
+        x="44"
+        y="89"
+        fill={R}
+        fontSize="10"
+        letterSpacing="1"
+        className="t-mono"
+      >
+        CLOUD DATA ENGINEERING
+      </text>
+
+      <text
+        x="44"
+        y="115"
+        fill="#f4f4f5"
+        fontSize="23"
+        fontWeight="600"
+      >
+        From raw data to business insights
+      </text>
+
+
+      {/* Azure services */}
+
+      {services.map((service, i) => (
+        <g
+          key={service.name}
+          className="fadein"
+          style={{
+            animationDelay: `${i * 0.2}s`
+          }}
+        >
+
+          <rect
+            x={service.x}
+            y="136"
+            width="126"
+            height="58"
+            rx="8"
+            fill="#202023"
+            stroke="#37373c"
+          />
+
+          <circle
+            cx={service.x + 12}
+            cy="150"
+            r="3"
+            fill={R}
+          >
+            <animate
+              attributeName="opacity"
+              values="1;0.3;1"
+              dur="3s"
+              begin={`${i * 0.45}s`}
+              repeatCount="indefinite"
+            />
+          </circle>
+
+          <text
+            x={service.x + 21}
+            y="154"
+            fill="#ffffff"
+            fontSize="10"
+            fontWeight="600"
+          >
+            {service.name}
+          </text>
+
+          <text
+            x={service.x + 11}
+            y="177"
+            fill="#a1a1a8"
+            fontSize="10"
+            className="t-mono"
+          >
+            {service.detail}
+          </text>
+
+          {i < services.length - 1 && (
+            <g>
+
+              <path
+                d={`M${service.x + 126} 165H${service.x + 141}`}
+                stroke={R}
+                strokeWidth="1.5"
+                strokeDasharray="3 2"
+              />
+
+              <circle
+                r="2.5"
+                fill={R}
+              >
+                <animateMotion
+                  dur="1.8s"
+                  begin={`${i * 0.4}s`}
+                  repeatCount="indefinite"
+                  path={`M${service.x + 126} 165 L${service.x + 141} 165`}
+                />
+
+                <animate
+                  attributeName="opacity"
+                  values="0;1;1;0"
+                  dur="1.8s"
+                  repeatCount="indefinite"
+                />
+              </circle>
+
+            </g>
+          )}
+
+        </g>
+      ))}
+
+
+      {/* Pipeline design information */}
+
+      <g
+        className="fadein"
+        style={{
+          animationDelay: '.5s'
+        }}
+      >
+
+        <rect
+          x="44"
+          y="220"
+          width="126"
+          height="82"
+          rx="9"
+          fill="#101012"
+          stroke="#37373c"
+        />
+
+        <text
+          x="56"
+          y="244"
+          fontSize="10"
+          fill="#92929a"
+          className="t-mono"
+        >
+          PIPELINE DESIGN
+        </text>
+
+        <text
+          x="56"
+          y="266"
+          fontSize="15"
+          fill="#ffffff"
+          fontWeight="600"
+        >
+          Dynamic
+        </text>
+
+        <text
+          x="56"
+          y="282"
+          fontSize="10"
+          fill="#a1a1a8"
+        >
+          Metadata-driven
+        </text>
+
+        <rect
+          x="56"
+          y="289"
+          width="102"
+          height="3"
+          rx="1.5"
+          fill="#303034"
+        />
+
+        <rect
+          x="56"
+          y="289"
+          width="66"
+          height="3"
+          rx="1.5"
+          fill={R}
+        >
+          <animate
+            attributeName="width"
+            values="24;102;66;24"
+            dur="5s"
+            repeatCount="indefinite"
+          />
+        </rect>
+
+      </g>
+
+
+      {/* Medallion architecture */}
+
+      {layers.map((layer, i) => (
+        <g
+          key={layer.name}
+          className="fadein"
+          style={{
+            animationDelay: `${0.5 + i * 0.25}s`
+          }}
+        >
+
+          {/* Vertical connection */}
+
+          <path
+            d={`M${layer.x + 63} 194V220`}
+            stroke="#66666c"
+            strokeWidth="1.2"
+            strokeDasharray="3 4"
+          />
+
+          <circle
+            r="3"
+            fill={layer.color}
+          >
+            <animateMotion
+              dur="2s"
+              begin={`${i * 0.4}s`}
+              repeatCount="indefinite"
+              path={`M${layer.x + 63} 194 L${layer.x + 63} 220`}
+            />
+
+            <animate
+              attributeName="opacity"
+              values="0;1;1;0"
+              dur="2s"
+              repeatCount="indefinite"
+            />
+          </circle>
+
+
+          {/* Data layer card */}
+
+          <rect
+            x={layer.x}
+            y="220"
+            width="126"
+            height="82"
+            rx="9"
+            fill="#101012"
+            stroke={layer.color}
+            strokeOpacity=".65"
+          />
+
+          <rect
+            x={layer.x + 12}
+            y="232"
+            width="29"
+            height="3"
+            rx="1.5"
+            fill={layer.color}
+          />
+
+          <text
+            x={layer.x + 12}
+            y="255"
+            fontSize="13"
+            fontWeight="600"
+            fill={layer.color}
+            className="t-mono"
+          >
+            {layer.name}
+          </text>
+
+          <text
+            x={layer.x + 12}
+            y="280"
+            fontSize="11"
+            fill="#d9d9dc"
+          >
+            {layer.label}
+          </text>
+
+          <circle
+            cx={layer.x + 111}
+            cy="233.5"
+            r="3"
+            fill={layer.color}
+          >
+            <animate
+              attributeName="opacity"
+              values="0.4;1;0.4"
+              dur="3s"
+              begin={`${i * 0.6}s`}
+              repeatCount="indefinite"
+            />
+          </circle>
+
+        </g>
+      ))}
+
+
+      {/* Connections between medallion layers */}
+
+      {[0, 1].map(i => (
+        <g key={i}>
+
+          <path
+            d={`M${311 + i * 141} 262H${326 + i * 141}`}
+            fill="none"
+            stroke="#77777e"
+            strokeWidth="1.3"
+            strokeDasharray="3 2"
+          />
+
+          <circle
+            r="2.5"
+            fill={R}
+          >
+            <animateMotion
+              dur="1.6s"
+              begin={`${i * 0.5}s`}
+              repeatCount="indefinite"
+              path={`M${311 + i * 141} 262 L${326 + i * 141} 262`}
+            />
+          </circle>
+
+        </g>
+      ))}
+
+
+      {/* Architecture footer */}
+
+      <rect
+        x="44"
+        y="319"
+        width="549"
+        height="37"
+        rx="8"
+        fill="#202023"
+        stroke="#37373c"
+      />
+
+      <circle
+        cx="59"
+        cy="337"
+        r="4"
+        fill={R}
+      >
+        <animate
+          attributeName="opacity"
+          values="1;0.4;1"
+          dur="2.5s"
+          repeatCount="indefinite"
+        />
+      </circle>
+
+      <text
+        x="72"
+        y="341"
+        fontSize="11"
+        fill="#d9d9dc"
+        className="t-mono"
+      >
+        ADLS GEN2 · MEDALLION ARCHITECTURE · POWER BI
+      </text>
+
+    </Frame>
+  )
+}
+
+
+// =====================================================
 // DOTLINK — Creative Operations Workspace
 // =====================================================
 
@@ -112,43 +533,279 @@ function DotLink() {
       label="Illustrative DotLink workflow: Dottie prepares a quotation for human approval"
       title="dotlink / creative operations workspace"
     >
-      <rect x="44" y="80" width="116" height="276" rx="12" fill="#101012" stroke="#2b2b2e" />
-      <text x="57" y="105" fill="#fff" fontSize="16" fontWeight="600">DotLink</text>
-      {['Overview', 'Clients', 'Projects', 'Tasks', 'Services', 'Finance', 'Approvals'].map((label, i) => (
+      <rect
+        x="44"
+        y="80"
+        width="116"
+        height="276"
+        rx="12"
+        fill="#101012"
+        stroke="#2b2b2e"
+      />
+
+      <text
+        x="57"
+        y="105"
+        fill="#fff"
+        fontSize="16"
+        fontWeight="600"
+      >
+        DotLink
+      </text>
+
+      {[
+        'Overview',
+        'Clients',
+        'Projects',
+        'Tasks',
+        'Services',
+        'Finance',
+        'Approvals'
+      ].map((label, i) => (
         <g key={label}>
-          {i === 5 && <rect x="51" y={120 + i * 27} width="102" height="23" rx="5" fill="#33201f" />}
-          <circle cx="61" cy={131 + i * 27} r="3" fill={i === 5 ? R : '#66666c'} />
-          <text x="72" y={135 + i * 27} fontSize="10" fill={i === 5 ? '#ff665a' : '#b3b3b9'}>{label}</text>
+
+          {i === 5 && (
+            <rect
+              x="51"
+              y={120 + i * 27}
+              width="102"
+              height="23"
+              rx="5"
+              fill="#33201f"
+            />
+          )}
+
+          <circle
+            cx="61"
+            cy={131 + i * 27}
+            r="3"
+            fill={i === 5 ? R : '#66666c'}
+          />
+
+          <text
+            x="72"
+            y={135 + i * 27}
+            fontSize="10"
+            fill={i === 5 ? '#ff665a' : '#b3b3b9'}
+          >
+            {label}
+          </text>
+
         </g>
       ))}
-      <rect x="172" y="80" width="420" height="276" rx="12" fill="#101012" stroke="#2b2b2e" />
-      <circle cx="192" cy="103" r="8" fill={R} />
-      <path d="M188 104L191 107L196 99" stroke="#fff" strokeWidth="1.6" fill="none" />
-      <text x="206" y="107" fill="#fff" fontSize="13" fontWeight="600">Dottie</text>
-      <text x="579" y="107" textAnchor="end" fill="#85858b" fontSize="9" className="t-mono">AI ASSISTANT</text>
+
+      <rect
+        x="172"
+        y="80"
+        width="420"
+        height="276"
+        rx="12"
+        fill="#101012"
+        stroke="#2b2b2e"
+      />
+
+      <circle
+        cx="192"
+        cy="103"
+        r="8"
+        fill={R}
+      />
+
+      <path
+        d="M188 104L191 107L196 99"
+        stroke="#fff"
+        strokeWidth="1.6"
+        fill="none"
+      />
+
+      <text
+        x="206"
+        y="107"
+        fill="#fff"
+        fontSize="13"
+        fontWeight="600"
+      >
+        Dottie
+      </text>
+
+      <text
+        x="579"
+        y="107"
+        textAnchor="end"
+        fill="#85858b"
+        fontSize="9"
+        className="t-mono"
+      >
+        AI ASSISTANT
+      </text>
+
       <g className="fadein">
-        <rect x="249" y="124" width="325" height="47" rx="8" fill="#252529" />
-        <text x="262" y="143" fill="#fff" fontSize="11">Prepare a quotation for the branding project.</text>
-        <text x="262" y="158" fill="#aaaab0" fontSize="10">Use the existing service rates.</text>
+
+        <rect
+          x="249"
+          y="124"
+          width="325"
+          height="47"
+          rx="8"
+          fill="#252529"
+        />
+
+        <text
+          x="262"
+          y="143"
+          fill="#fff"
+          fontSize="11"
+        >
+          Prepare a quotation for the branding project.
+        </text>
+
+        <text
+          x="262"
+          y="158"
+          fill="#aaaab0"
+          fontSize="10"
+        >
+          Use the existing service rates.
+        </text>
+
       </g>
-      <g className="fadein" style={{ animationDelay: '.6s' }}>
-        <rect x="189" y="184" width="385" height="45" rx="8" fill="#1c1c20" stroke="#38383c" />
-        <text x="203" y="202" fill="#ff665a" fontSize="10" className="t-mono">FINANCE AGENT</text>
-        <text x="203" y="218" fill="#d9d9dc" fontSize="10">Service rates retrieved. Preparing proposal.</text>
-        <path d="M532 207H558" stroke="#55555b" strokeDasharray="3 3" />
-        <circle cx="532" cy="207" r="3.5" fill={R}>
-          <animate attributeName="cx" values="532;558;532" dur="2.5s" repeatCount="indefinite" />
+
+      <g
+        className="fadein"
+        style={{
+          animationDelay: '.6s'
+        }}
+      >
+
+        <rect
+          x="189"
+          y="184"
+          width="385"
+          height="45"
+          rx="8"
+          fill="#1c1c20"
+          stroke="#38383c"
+        />
+
+        <text
+          x="203"
+          y="202"
+          fill="#ff665a"
+          fontSize="10"
+          className="t-mono"
+        >
+          FINANCE AGENT
+        </text>
+
+        <text
+          x="203"
+          y="218"
+          fill="#d9d9dc"
+          fontSize="10"
+        >
+          Service rates retrieved. Preparing proposal.
+        </text>
+
+        <path
+          d="M532 207H558"
+          stroke="#55555b"
+          strokeDasharray="3 3"
+        />
+
+        <circle
+          cx="532"
+          cy="207"
+          r="3.5"
+          fill={R}
+        >
+          <animate
+            attributeName="cx"
+            values="532;558;532"
+            dur="2.5s"
+            repeatCount="indefinite"
+          />
         </circle>
+
       </g>
-      <g className="fadein" style={{ animationDelay: '1.3s' }}>
-        <rect x="189" y="240" width="385" height="99" rx="9" fill="#202023" stroke={R} strokeOpacity=".75" />
-        <text x="203" y="260" fill="#ff665a" fontSize="10" className="t-mono">APPROVAL REQUIRED</text>
-        <text x="203" y="280" fill="#fff" fontSize="13" fontWeight="600">Branding quotation</text>
-        <text x="203" y="299" fill="#fff" fontSize="17" fontWeight="600">Rs. 45,000</text>
-        <rect x="203" y="310" width="101" height="19" rx="5" fill={R} />
-        <text x="253" y="323" fill="#fff" fontSize="9" textAnchor="middle">Review proposal</text>
-        <text x="317" y="323" fill="#a5a5aa" fontSize="9">Awaiting approval</text>
+
+      <g
+        className="fadein"
+        style={{
+          animationDelay: '1.3s'
+        }}
+      >
+
+        <rect
+          x="189"
+          y="240"
+          width="385"
+          height="99"
+          rx="9"
+          fill="#202023"
+          stroke={R}
+          strokeOpacity=".75"
+        />
+
+        <text
+          x="203"
+          y="260"
+          fill="#ff665a"
+          fontSize="10"
+          className="t-mono"
+        >
+          APPROVAL REQUIRED
+        </text>
+
+        <text
+          x="203"
+          y="280"
+          fill="#fff"
+          fontSize="13"
+          fontWeight="600"
+        >
+          Branding quotation
+        </text>
+
+        <text
+          x="203"
+          y="299"
+          fill="#fff"
+          fontSize="17"
+          fontWeight="600"
+        >
+          Rs. 45,000
+        </text>
+
+        <rect
+          x="203"
+          y="310"
+          width="101"
+          height="19"
+          rx="5"
+          fill={R}
+        />
+
+        <text
+          x="253"
+          y="323"
+          fill="#fff"
+          fontSize="9"
+          textAnchor="middle"
+        >
+          Review proposal
+        </text>
+
+        <text
+          x="317"
+          y="323"
+          fill="#a5a5aa"
+          fontSize="9"
+        >
+          Awaiting approval
+        </text>
+
       </g>
+
     </Frame>
   )
 }
@@ -1069,6 +1726,10 @@ export default function Thumb({ kind, img }) {
         alt=""
       />
     )
+  }
+
+  if (kind === 'adventureworks') {
+    return <AdventureWorks />
   }
 
   if (kind === 'dotlink') {
