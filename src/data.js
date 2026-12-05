@@ -322,7 +322,7 @@ export const projects = [
 
     gh: 'https://github.com/Mohamed-Akshan/Adventure-Works-Data-Engineering-Project',
 
-    live: '',
+    live: 'https://app.powerbi.com/view?r=eyJrIjoiMGI5N2JhMWUtMzFlNy00ZDMzLTgwOTItMGRhZGIyMTExZjc3IiwidCI6IjE4OWRjNjFjLTc2OWItNDA0OC04YjBmLTZkZTA3NGJiYTI2YyIsImMiOjh9',
 
     tools: [
       'Azure Data Factory',
